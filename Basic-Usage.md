@@ -1,4 +1,4 @@
-# **Basic Usage**
+# **Basic Use**
 ## Launch
 **Inside the Python environment**  
 
