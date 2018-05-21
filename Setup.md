@@ -13,7 +13,12 @@ For Python 2
     source ./perf_profiler/bin/activate
     pip install -r requirements_linux.txt
 
-For Python 3 use requirements_linux_py36.txt instead
+**Virtual Environment**
+For Python 3
+
+    virtualenv -p python3 perf_profiler
+    source ./perf_profiler/bin/activate
+    pip install -r requirements_linux_py36.txt
 
 **Build redistributable in linux_dist directory**
 
@@ -28,7 +33,12 @@ For Python 2
     perf_profiler\bin\activate.bat
     pip install -r requirements.txt
 
-For Python 3 use requirements_py36.txt instead
+**Virtual Environment**
+For Python 3
+
+    virtualenv -p python3 perf_profiler
+    source ./perf_profiler/bin/activate
+    pip install -r requirements_py36.txt
 
 **Build redistributable in windows_dist directory**
 
