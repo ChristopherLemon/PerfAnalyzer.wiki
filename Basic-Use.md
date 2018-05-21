@@ -4,7 +4,7 @@
 
     python server.py
 
-**Within the dist/server directory**  
+**Within the dist/server redistributable directory**  
 
     server
 
