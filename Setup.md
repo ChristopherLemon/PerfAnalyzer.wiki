@@ -1,7 +1,9 @@
 # **Setup**
-The tool can be run within a Python environment, or can be built with PyInstaller to create a standalone directory, which can then simply be copied and used wherever required.
+Performance data can be gathered for a Linux kernel version of 3.x or later, with the perf package installed and 
+sufficient privileges to set the /proc/sys/kernel/perf_event_paranoid value to a suitable value. It is also possible to use PerfAnalyzer on a Windows system to conveniently perform remote profiling of a Linux system. The tool can be run within a Python environment, or can be built with PyInstaller to create a standalone directory, which can then simply be copied to the locations required.  
+
 ## Linux Setup
-The tool does have some dependencies on lxml, which are required to run within the python environment or to build the standalone version. These can be installed as follows:  
+There are some dependencies on lxml, which are required to run within the python environment or to build the standalone version. These can be installed as follows:  
 
     sudo apt-get install python-lxml  
     sudo apt-get install libxml2-dev libxslt-dev python-dev  
@@ -25,6 +27,8 @@ For Python 3
 **Build redistributable in linux_dist directory**
 
     pyinstaller --distpath linux_dist server.spec
+
+The version of Glibc on the build machine should not exceed that on the machines to be run on.
 
 ## Windows Setup
 
