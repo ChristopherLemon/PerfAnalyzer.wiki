@@ -6,7 +6,7 @@
 
 **Within the dist/server redistributable directory**  
 
-    server
+    ./perf_analyzer
 
 Various settings can be changed, such as the browser and port number, with command line options. These options can be displayed with the --help argument.
 
