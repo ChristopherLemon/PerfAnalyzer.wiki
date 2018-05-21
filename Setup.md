@@ -39,7 +39,7 @@ For Python 2
 For Python 3
 
     virtualenv -p python3 perf_profiler
-    source ./perf_profiler/bin/activate
+    perf_profiler\bin\activate.bat
     pip install -r requirements_py36.txt
 
 **Build redistributable in windows_dist directory**
