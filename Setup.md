@@ -1,10 +1,12 @@
 # **Setup**
 The tool can be run within a Python environment, or can be built with PyInstaller to create a standalone directory, which can then simply be copied and used wherever required.
 ## Linux Setup
-The tool does have some dependencies on lxml. these can be installed as follows:  
+The tool does have some dependencies on lxml, which are required to run within the python environment or to build the standalone version. These can be installed as follows:  
 
     sudo apt-get install python-lxml  
     sudo apt-get install libxml2-dev libxslt-dev python-dev  
+
+For python 3, the python3-dev package should be installed.
 
 **Virtual Environment**
 For Python 2
