@@ -36,14 +36,14 @@ The version of Glibc on the build machine should not exceed that on the machines
 For Python 2
 
     virtualenv perf_profiler
-    perf_profiler\bin\activate.bat
+    perf_profiler\Scripts\activate.bat
     pip install -r requirements.txt
 
 **Virtual Environment**
 For Python 3
 
     virtualenv -p python3 perf_profiler
-    perf_profiler\bin\activate.bat
+    perf_profiler\Scripts\activate.bat
     pip install -r requirements_py36.txt
 
 **Build redistributable in windows_dist directory**
