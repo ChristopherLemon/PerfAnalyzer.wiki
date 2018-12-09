@@ -17,4 +17,4 @@ Then perf record can be used to monitor these events. In the following, the entr
 sudo perf record -g -e probe_lib_exe:a_function,probe_lib_exe:a_function_1,cycles -c 1000000 /path_to_executable/exe exe-args
 ```
 
-These events can also be visualized by PerfAnalyzer. They can also be viewed on a timeline as part of a trace profile, to see when and where the events occurred. To do this, the events can either be added in the **settings** tab, or the raw perf data can be directly imported
+These events can also be visualized by PerfAnalyzer. They can also be viewed on a timeline as part of a trace profile, to see when and where the events occurred. To do this, the probe events can either be added in the **settings** tab as Trace events, or the raw perf data can be directly imported.
