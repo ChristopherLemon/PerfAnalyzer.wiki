@@ -1,6 +1,6 @@
 # **Import HPCToolKit Database**
 ## HPCToolKit
-HPCToolKit is a set of extremely versatile profiling tools. Among other things, it can be used to provide extremely accurate loop or source line level code analysis. It is possible to import an HPCToolKit database  with PerfAnalyzer, and create flamegraphs, custom events, and difference plots at the loop or source line level. The flamegraphs are dynamically linked to the source code and can be used to navigate the code base. There are several steps required to create a profile with HPCToolKit
+HPCToolKit provides a set of extremely versatile profiling tools. Among other things, it can be used to provide accurate loop or source line level code analysis. It is possible to import an HPCToolKit database  with PerfAnalyzer, and create flamegraphs, custom events, and difference plots at the loop or source line level. The flamegraphs are dynamically linked to the source code and can be used to navigate the code base. There are several steps required to create a profile with HPCToolKit
 
 ## Install HPCToolKit
 The source can be downloaded from the HPCToolKit GitHub site and built from source.
