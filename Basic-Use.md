@@ -1,4 +1,4 @@
-# **Basic Use**
+# **Getting Started**
 ## Launch
 **Inside the Python environment**  
 
