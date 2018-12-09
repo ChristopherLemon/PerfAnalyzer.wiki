@@ -1,7 +1,7 @@
 # ***PerfAnalyzer***
 PerfAnalyzer is a lightweight tool for performance profiling of codes written in compiled languages such as C++ and Fortran. The tool originated from a need to analyze codes running on multiple processors and with multiple threads, whilst comparing the performance of different code designs. When combined with the Linux perf events interface, Flamegraphs proved to be an extremely neat way of visualizing the necessary data. The automation of the job submission process, the data analysis, and the visualization within a web browser, led to the PerfAnalyzer tool. The main options are described below:
 
-<img src="https://github.com/ChristopherLemon/PerfAnalyzer/blob/master/Wiki/submit_page.png" width="90%">
+<img src="https://github.com/ChristopherLemon/PerfAnalyzer/blob/master/Wiki/submit_page.png" width="100%">
 
 <h3>Run Perf Job</h3>
 Jobs can be submitted using any combination of mpi, lsf, and ssh. This allows a great deal of flexibility to run locally, or to submit jobs to different hosts, clusters, or remote servers.
