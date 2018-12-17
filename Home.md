@@ -1,5 +1,5 @@
 # ***PerfAnalyzer***
-PerfAnalyzer is a lightweight tool for performance profiling of codes written in compiled languages such as C++ and Fortran. The tool originated from a need to analyze codes running on multiple processors and with multiple threads, whilst comparing the performance of different code designs. When combined with the Linux perf events interface, Flamegraphs proved to be an extremely neat way of visualizing the necessary data. The automation of the job submission process, the data analysis, and the visualization within a web browser, led to the PerfAnalyzer tool. The main options are described below:
+PerfAnalyzer is a lightweight tool for performance profiling of codes written in compiled languages such as C++ and Fortran. The tool originated from a need to analyze codes running on multiple processors and with multiple threads, whilst comparing the performance of different code designs. When combined with the Linux perf events interface, flamegraphs proved to be an extremely neat way of visualizing the necessary data. The automation of the job submission process, the data analysis, and the visualization within a web browser, led to the PerfAnalyzer tool. The main options are described below:
 
 <img src="https://github.com/ChristopherLemon/PerfAnalyzer/blob/master/Wiki/submit_page.png" width="100%">
 
@@ -8,9 +8,8 @@ Jobs can be submitted using any combination of mpi, lsf, and ssh. This allows a 
 
 <h3>Hardware Event Counters</h3>
 Jobs can be submitted to monitor an application using Linux perf events. By default, when multiple events are monitored, several runs may be performed. This is to prevent multiplexing of events, so that the resulting data
-can be easily understood. Different event counters are assigned to each event based on the estimated run time (provided by the user), and a crude estimate of the expected frequency of the event (not provided by the user). These
-event counters are therefore set appropriately for each event to avoid an excessively large sample data set, whilst obtaining enough samples to obtain statistically robust data within each function.
-If the approximate run time is not supplied by the user, the event counters will be set to a single value, which can be controlled by the <i>events per sample</i> parameter in the settings menu.
+can be easily understood. Events can be sampled by setting either a sampling period or a sampling frequency. In the case of a sampling frequency, the kernel automatically scales the sampling period to obtain the requested
+frequency. This makes it far simpler to control the number of samples collected, for events occurring at very different rates.
 
 <h3>Application Profiling</h3>
 In the standard mode a profile job is submitted by attaching perf to each process of the application. All threads will be monitored for each process of the application, and profiling data is obtained for
@@ -34,7 +33,7 @@ Results with a large number of processes/threads and events will increase the ov
 <h3>Import Perf / HPCToolkKit Profile Data</h3>
 Raw Perf data can be read directly and converted to the format required by PerfAnalyzer. The absolute path to the data must be provided, and perf script is invoked on each selected perf
 file (.data or .perf) selected, to process the data.
-A database created by HPCToolKit can also be converted for use the PerfAnalyzer tool. This only works for standard profiles run with HPCToolKit, and not with trace profiles.
+A database created by HPCToolKit can also be converted for use with the PerfAnalyzer tool. This only works for standard profiles run with HPCToolKit, and not with trace profiles.
 The base directory for the database should be selected, and the directory structure will be copied locally. If the profile was performed with a code structure analysis, the database
 will contain accurate loop and source line analysis. The database can be converted using either Procedure, loop, or source level analysis, and the resulting flamegraphs and
 charts are displayed at the corresponding level of detail. The flamegraph is also linked to a display of the source code from the database, to allow easy navigation between profiled
