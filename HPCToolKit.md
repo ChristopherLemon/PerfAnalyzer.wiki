@@ -28,15 +28,13 @@ The HPCToolKit Database can be created by hpcprof by providing the profile data 
 
 ```
 #!/bin/sh
+command="/path_to_HPCToolKit/bun/hpcprof -M thread -I ./path_to_source_code/src* -o ./hpctoolkit-job1-database"
 cd /path_to_executable
-command="hpcprof -M thread -I ./path_to_source_code/src* -o ./hpctoolkit-job1-database
-/path_to_HPCToolKit/bin/hpcstruct -I ./path_to_source_code/src* ./path_to_executable/exe
-cd /path_to_executable
-for file in *so
+for file in *hpcstruct
 do
 command="$command -S $file"
 done
-command="$command /path_to_executable/exe exe-args"
+command="$command /path_to_hpcrun_results/job1.data"
 $command
 ```
 
