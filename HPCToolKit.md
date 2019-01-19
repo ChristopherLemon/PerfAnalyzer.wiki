@@ -8,7 +8,7 @@ The source can be downloaded from the HPCToolKit GitHub site and built from sour
 ## Profile with HPCToolKit
 To profile cycles and instructions at one event per million, run:
 ```
-/path_to_HPCToolKit/bin/hpcrun -e CYCLES@1000000,INSTRUCTIONS@1000000 -o job1.data /path_to_executable/exe exe-args
+/path_to_HPCToolKit/bin/hpcrun -e CYCLES@1000000,INSTRUCTIONS@1000000 -o job1_data /path_to_executable/exe exe-args
 ```
 ## HPCToolKit structure analysis
 The HPCToolKit structure analysis step can be used to create accurate loop or source line analysis, which can be extremely important for highly optimized code. The main executable and all shared objects should be analyzed by hpcstruct using a simple script, such as:
@@ -28,13 +28,13 @@ The HPCToolKit Database can be created by hpcprof by providing the profile data 
 
 ```
 #!/bin/sh
-command="/path_to_HPCToolKit/bun/hpcprof -M thread -I ./path_to_source_code/src* -o ./hpctoolkit-job1-database"
+command="/path_to_HPCToolKit/bun/hpcprof -M thread --force-metric -I ./path_to_source_code/src* -o ./hpctoolkit-job1-database"
 cd /path_to_executable
 for file in *hpcstruct
 do
 command="$command -S $file"
 done
-command="$command /path_to_hpcrun_results/job1.data"
+command="$command /path_to_hpcrun_results/job1_data"
 $command
 ```
 
