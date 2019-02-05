@@ -5,8 +5,8 @@ Perf probe can be used to attach dynamic trace events to user space or kernel sp
 ## Create Probe Events
 The following example creates probe events on entry and exit from a user space function. It may be necessary to use sudo to have access to the perf probe events.
 ```
-sudo perf probe -f -a a_function -x /path_to_executable/exe
-sudo perf probe -f -a a_function%return -x /path_to_executable/exe
+sudo perf probe -f -x /path_to_executable/exe -a a_function
+sudo perf probe -f -x /path_to_executable/exe -a a_function%return
 ```
 This creates the probe events probe_lib_exe:a_function and probe_lib_exe:a_function_1, which can be viewed with the command
 ```
