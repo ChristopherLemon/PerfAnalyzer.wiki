@@ -6,16 +6,16 @@ HPCToolKit provides a set of extremely versatile profiling tools. Among other th
 The source can be downloaded from the HPCToolKit GitHub site and built from source.
 
 ## Profile with HPCToolKit
-To profile cycles and instructions at one event per million, run:
+To profile cycles and instructions at 200 samples per second, with maximum precision level of 3:
 ```
-/path_to_HPCToolKit/bin/hpcrun -e CYCLES@1000000,INSTRUCTIONS@1000000 -o job1_data /path_to_executable/exe exe-args
+/path_to_HPCToolKit/bin/hpcrun -c f200 -p 3 -e CYCLES,INSTRUCTIONS -o job1_data /path_to_executable/exe exe-args
 ```
 ## HPCToolKit structure analysis
 The HPCToolKit structure analysis step can be used to create accurate loop or source line analysis, which can be extremely important for highly optimized code. The main executable and all shared objects should be analyzed by hpcstruct using a simple script, such as:
 ```
 #!/bin/sh
-/path_to_HPCToolKit/bin/hpcstruct -I ./path_to_source_code/src* ./path_to_executable/exe
 cd /path_to_executable
+/path_to_HPCToolKit/bin/hpcstruct -I ./path_to_source_code/src* ./path_to_executable/exe
 for file in *so
 do
 /path_to_HPCToolKit/bin/hpcstruct -I ./path_to_source_code/src* $file
